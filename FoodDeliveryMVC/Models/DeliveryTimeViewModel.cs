@@ -9,6 +9,6 @@
         public string Vehicle_Type { get; set; }
         public float Preparation_Time_min { get; set; }
 
-        public float Predicted_Delivery_Time_min { get; set; }
+        public float? Predicted_Delivery_Time_min { get; set; }
     }
 }

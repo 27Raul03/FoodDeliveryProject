@@ -8,7 +8,6 @@ using System.Threading.Tasks;
 using Microsoft.ML;
 using Microsoft.ML.Data;
 using Microsoft.ML.Trainers;
-using Microsoft.ML.Trainers.LightGbm;
 using Microsoft.ML.Transforms;
 
 namespace FoodDeliveryMVC
@@ -92,9 +91,9 @@ namespace FoodDeliveryMVC
         {
             // Data process configuration with pipeline data transformations
             var pipeline = mlContext.Transforms.Categorical.OneHotEncoding(new []{new InputOutputColumnPair(@"Weather", @"Weather"),new InputOutputColumnPair(@"Traffic_Level", @"Traffic_Level"),new InputOutputColumnPair(@"Time_of_Day", @"Time_of_Day"),new InputOutputColumnPair(@"Vehicle_Type", @"Vehicle_Type")}, outputKind: OneHotEncodingEstimator.OutputKind.Indicator)      
-                                    .Append(mlContext.Transforms.ReplaceMissingValues(new []{new InputOutputColumnPair(@"Order_ID", @"Order_ID"),new InputOutputColumnPair(@"Distance_km", @"Distance_km"),new InputOutputColumnPair(@"Preparation_Time_min", @"Preparation_Time_min"),new InputOutputColumnPair(@"Courier_Experience_yrs", @"Courier_Experience_yrs")}))      
-                                    .Append(mlContext.Transforms.Concatenate(@"Features", new []{@"Weather",@"Traffic_Level",@"Time_of_Day",@"Vehicle_Type",@"Order_ID",@"Distance_km",@"Preparation_Time_min",@"Courier_Experience_yrs"}))      
-                                    .Append(mlContext.Regression.Trainers.LightGbm(new LightGbmRegressionTrainer.Options(){NumberOfLeaves=4,NumberOfIterations=907,MinimumExampleCountPerLeaf=41,LearningRate=0.012291344330004094,LabelColumnName=@"Delivery_Time_min",FeatureColumnName=@"Features",Booster=new GradientBooster.Options(){SubsampleFraction=0.3536295204912738,FeatureFraction=0.9620677167899452,L1Regularization=1.8786897394763138E-08,L2Regularization=0.15344489228692235},MaximumBinCountPerFeature=279}));
+                                    .Append(mlContext.Transforms.ReplaceMissingValues(new []{new InputOutputColumnPair(@"Distance_km", @"Distance_km"),new InputOutputColumnPair(@"Preparation_Time_min", @"Preparation_Time_min")}))      
+                                    .Append(mlContext.Transforms.Concatenate(@"Features", new []{@"Weather",@"Traffic_Level",@"Time_of_Day",@"Vehicle_Type",@"Distance_km",@"Preparation_Time_min"}))      
+                                    .Append(mlContext.Regression.Trainers.Sdca(new SdcaRegressionTrainer.Options(){L1Regularization=0.109340385F,L2Regularization=0.03125F,LabelColumnName=@"Delivery_Time_min",FeatureColumnName=@"Features"}));
 
             return pipeline;
         }

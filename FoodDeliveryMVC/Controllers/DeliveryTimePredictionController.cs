@@ -41,7 +41,7 @@ namespace FoodDeliveryMVC.Controllers
             };
 
             var prediction = await _deliveryTimeService.PredictDeliveryTimeAsync(input);
-            
+
             model.Predicted_Delivery_Time_min = prediction;
 
             return View(model);

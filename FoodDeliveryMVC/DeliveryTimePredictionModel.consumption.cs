@@ -15,10 +15,6 @@ namespace FoodDeliveryMVC
         #region model input class
         public class ModelInput
         {
-            [LoadColumn(0)]
-            [ColumnName(@"Order_ID")]
-            public float Order_ID { get; set; }
-
             [LoadColumn(1)]
             [ColumnName(@"Distance_km")]
             public float Distance_km { get; set; }
@@ -43,10 +39,6 @@ namespace FoodDeliveryMVC
             [ColumnName(@"Preparation_Time_min")]
             public float Preparation_Time_min { get; set; }
 
-            [LoadColumn(7)]
-            [ColumnName(@"Courier_Experience_yrs")]
-            public float Courier_Experience_yrs { get; set; }
-
             [LoadColumn(8)]
             [ColumnName(@"Delivery_Time_min")]
             public float Delivery_Time_min { get; set; }
@@ -61,9 +53,6 @@ namespace FoodDeliveryMVC
         #region model output class
         public class ModelOutput
         {
-            [ColumnName(@"Order_ID")]
-            public float Order_ID { get; set; }
-
             [ColumnName(@"Distance_km")]
             public float Distance_km { get; set; }
 
@@ -81,9 +70,6 @@ namespace FoodDeliveryMVC
 
             [ColumnName(@"Preparation_Time_min")]
             public float Preparation_Time_min { get; set; }
-
-            [ColumnName(@"Courier_Experience_yrs")]
-            public float Courier_Experience_yrs { get; set; }
 
             [ColumnName(@"Delivery_Time_min")]
             public float Delivery_Time_min { get; set; }

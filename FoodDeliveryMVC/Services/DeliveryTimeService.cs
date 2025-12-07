@@ -1,5 +1,4 @@
-﻿using System;
-using System.Net.Http;
+﻿using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
 using FoodDeliveryMVC.Models;
@@ -18,17 +17,16 @@ namespace FoodDeliveryMVC.Services
         public async Task<float> PredictDeliveryTimeAsync(DeliveryTimeInput input)
         {
             var response = await _httpClient.PostAsJsonAsync("/predict", input);
-
             response.EnsureSuccessStatusCode();
 
-            var result = await response.Content.ReadFromJsonAsync<DeliveryTimePredictionResult>();
-
-            return result.PredictedDeliveryTime_min;
+            // THIS IS THE KEY CHANGE
+            var result = await response.Content.ReadFromJsonAsync<PredictionResult>();
+            return result.Score;
         }
 
-        private class DeliveryTimePredictionResult
+        private class PredictionResult
         {
-            public float PredictedDeliveryTime_min { get; set; }
+            public float Score { get; set; }
         }
     }
 }

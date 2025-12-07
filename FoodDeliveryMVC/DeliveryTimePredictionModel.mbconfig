@@ -15,7 +15,7 @@
     "ColumnProperties": [
       {
         "ColumnName": "Order_ID",
-        "ColumnPurpose": "Feature",
+        "ColumnPurpose": "Ignore",
         "ColumnDataFormat": "Single",
         "IsCategorical": false,
         "Type": "Column",
@@ -71,7 +71,7 @@
       },
       {
         "ColumnName": "Courier_Experience_yrs",
-        "ColumnPurpose": "Feature",
+        "ColumnPurpose": "Ignore",
         "ColumnDataFormat": "Single",
         "IsCategorical": false,
         "Type": "Column",
@@ -98,11 +98,11 @@
       {
         "Version": 1,
         "Type": "Trial",
-        "TrainerName": "LightGbmRegression",
-        "Score": 0.75302798386883762,
-        "RuntimeInSeconds": 1.006,
+        "TrainerName": "SdcaRegression",
+        "Score": 0.76546604410528363,
+        "RuntimeInSeconds": 1.91,
         "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "_SCHEMA_": "e0 * e1 * e2 * e7",
           "e0": {
             "OutputColumnNames": [
               "Weather",
@@ -119,16 +119,12 @@
           },
           "e1": {
             "OutputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "InputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ]
           },
           "e2": {
@@ -137,23 +133,14 @@
               "Traffic_Level",
               "Time_of_Day",
               "Vehicle_Type",
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "OutputColumnName": "Features"
           },
-          "e5": {
-            "NumberOfLeaves": 4,
-            "MinimumExampleCountPerLeaf": 41,
-            "LearningRate": 0.012291344330004094,
-            "NumberOfTrees": 907,
-            "SubsampleFraction": 0.35362952049127377,
-            "MaximumBinCountPerFeature": 279,
-            "FeatureFraction": 0.96206771678994518,
-            "L1Regularization": 1.8786897394763138E-08,
-            "L2Regularization": 0.15344489228692235,
+          "e7": {
+            "L1Regularization": 0.109340385,
+            "L2Regularization": 0.03125,
             "LabelColumnName": "Delivery_Time_min",
             "FeatureColumnName": "Features"
           }
@@ -162,11 +149,11 @@
       {
         "Version": 1,
         "Type": "Trial",
-        "TrainerName": "LightGbmRegression",
-        "Score": 0.75300088891943573,
-        "RuntimeInSeconds": 0.818,
+        "TrainerName": "SdcaRegression",
+        "Score": 0.76541320960323822,
+        "RuntimeInSeconds": 1.582,
         "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "_SCHEMA_": "e0 * e1 * e2 * e7",
           "e0": {
             "OutputColumnNames": [
               "Weather",
@@ -183,16 +170,12 @@
           },
           "e1": {
             "OutputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "InputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ]
           },
           "e2": {
@@ -201,23 +184,14 @@
               "Traffic_Level",
               "Time_of_Day",
               "Vehicle_Type",
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "OutputColumnName": "Features"
           },
-          "e5": {
-            "NumberOfLeaves": 4,
-            "MinimumExampleCountPerLeaf": 41,
-            "LearningRate": 0.012608571794960071,
-            "NumberOfTrees": 837,
-            "SubsampleFraction": 0.34826358510212968,
-            "MaximumBinCountPerFeature": 279,
-            "FeatureFraction": 0.96410770913558774,
-            "L1Regularization": 1.9044464900605995E-08,
-            "L2Regularization": 0.1480785794446943,
+          "e7": {
+            "L1Regularization": 0.10965084,
+            "L2Regularization": 0.03125,
             "LabelColumnName": "Delivery_Time_min",
             "FeatureColumnName": "Features"
           }
@@ -226,11 +200,11 @@
       {
         "Version": 1,
         "Type": "Trial",
-        "TrainerName": "LightGbmRegression",
-        "Score": 0.75291272932984188,
-        "RuntimeInSeconds": 0.888,
+        "TrainerName": "SdcaRegression",
+        "Score": 0.76540526600636183,
+        "RuntimeInSeconds": 2.175,
         "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "_SCHEMA_": "e0 * e1 * e2 * e7",
           "e0": {
             "OutputColumnNames": [
               "Weather",
@@ -247,16 +221,12 @@
           },
           "e1": {
             "OutputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "InputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ]
           },
           "e2": {
@@ -265,23 +235,14 @@
               "Traffic_Level",
               "Time_of_Day",
               "Vehicle_Type",
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "OutputColumnName": "Features"
           },
-          "e5": {
-            "NumberOfLeaves": 4,
-            "MinimumExampleCountPerLeaf": 41,
-            "LearningRate": 0.011571148940927778,
-            "NumberOfTrees": 957,
-            "SubsampleFraction": 0.350856021858701,
-            "MaximumBinCountPerFeature": 280,
-            "FeatureFraction": 0.96403073438568865,
-            "L1Regularization": 1.9236592162946777E-08,
-            "L2Regularization": 0.14997506746885206,
+          "e7": {
+            "L1Regularization": 0.040888302,
+            "L2Regularization": 0.031328607,
             "LabelColumnName": "Delivery_Time_min",
             "FeatureColumnName": "Features"
           }
@@ -290,11 +251,11 @@
       {
         "Version": 1,
         "Type": "Trial",
-        "TrainerName": "LightGbmRegression",
-        "Score": 0.75287868443150185,
-        "RuntimeInSeconds": 0.953,
+        "TrainerName": "SdcaRegression",
+        "Score": 0.765373493043928,
+        "RuntimeInSeconds": 1.806,
         "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "_SCHEMA_": "e0 * e1 * e2 * e7",
           "e0": {
             "OutputColumnNames": [
               "Weather",
@@ -311,16 +272,12 @@
           },
           "e1": {
             "OutputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "InputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ]
           },
           "e2": {
@@ -329,23 +286,14 @@
               "Traffic_Level",
               "Time_of_Day",
               "Vehicle_Type",
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "OutputColumnName": "Features"
           },
-          "e5": {
-            "NumberOfLeaves": 4,
-            "MinimumExampleCountPerLeaf": 41,
-            "LearningRate": 0.012469573687401607,
-            "NumberOfTrees": 917,
-            "SubsampleFraction": 0.35533148926632535,
-            "MaximumBinCountPerFeature": 278,
-            "FeatureFraction": 0.96157458881013635,
-            "L1Regularization": 1.892401849294618E-08,
-            "L2Regularization": 0.15369629622397332,
+          "e7": {
+            "L1Regularization": 0.12754153,
+            "L2Regularization": 0.03125,
             "LabelColumnName": "Delivery_Time_min",
             "FeatureColumnName": "Features"
           }
@@ -354,11 +302,11 @@
       {
         "Version": 1,
         "Type": "Trial",
-        "TrainerName": "LightGbmRegression",
-        "Score": 0.75275495194257624,
-        "RuntimeInSeconds": 0.654,
+        "TrainerName": "SdcaRegression",
+        "Score": 0.76533715543996084,
+        "RuntimeInSeconds": 4.203,
         "Parameter": {
-          "_SCHEMA_": "e0 * e1 * e2 * e5",
+          "_SCHEMA_": "e0 * e1 * e2 * e7",
           "e0": {
             "OutputColumnNames": [
               "Weather",
@@ -375,16 +323,12 @@
           },
           "e1": {
             "OutputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "InputColumnNames": [
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ]
           },
           "e2": {
@@ -393,23 +337,14 @@
               "Traffic_Level",
               "Time_of_Day",
               "Vehicle_Type",
-              "Order_ID",
               "Distance_km",
-              "Preparation_Time_min",
-              "Courier_Experience_yrs"
+              "Preparation_Time_min"
             ],
             "OutputColumnName": "Features"
           },
-          "e5": {
-            "NumberOfLeaves": 4,
-            "MinimumExampleCountPerLeaf": 42,
-            "LearningRate": 0.013636573865897459,
-            "NumberOfTrees": 659,
-            "SubsampleFraction": 0.35389929686297067,
-            "MaximumBinCountPerFeature": 279,
-            "FeatureFraction": 0.96156859713269571,
-            "L1Regularization": 1.9363849713875628E-08,
-            "L2Regularization": 0.16467972631265415,
+          "e7": {
+            "L1Regularization": 0.15395369,
+            "L2Regularization": 0.031588253,
             "LabelColumnName": "Delivery_Time_min",
             "FeatureColumnName": "Features"
           }

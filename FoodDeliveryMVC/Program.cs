@@ -11,7 +11,7 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpClient<IDeliveryTimeService, DeliveryTimeService>(client =>
 {
-    client.BaseAddress = new Uri("https://localhost:49842");
+    client.BaseAddress = new Uri("https://localhost:52955");
 });
 
 var app = builder.Build();

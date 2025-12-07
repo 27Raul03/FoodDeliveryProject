@@ -7,16 +7,35 @@
     <input asp-for="Distance_km" class="form-control" />
 
     <label>Weather</label>
-    <input asp-for="Weather" class="form-control" />
+    <select asp-for="Weather" class="form-control">
+        <option value="Clear">Clear</option>
+        <option value="Windy">Windy</option>
+        <option value="Foggy">Foggy</option>
+        <option value="Rainy">Rainy</option>
+        <option value="Snowy">Snowy</option>
+    </select>
 
-    <label>Trafiic Level</label>
-    <input asp-for="Traffic_Level" class="form-control" />
+    <label>Traffic Level</label>
+    <select asp-for="Traffic_Level" class="form-control">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+    </select>
 
     <label>Time of Day</label>
-    <input asp-for="Time_of_Day" class="form-control" />
+    <select asp-for="Time_of_Day" class="form-control">
+        <option value="Morning">Morning</option>
+        <option value="Afternoon">Afternoon</option>
+        <option value="Evening">Evening</option>
+        <option value="Night">Night</option>
+    </select>
 
     <label>Vehicle</label>
-    <input asp-for="Vehicle_Type" class="form-control" />
+    <select asp-for="Vehicle_Type" class="form-control">
+        <option value="Bike">Bike</option>
+        <option value="Scooter">Scooter</option>
+        <option value="Car">Car</option>
+    </select>
 
     <label>Food Preparation Time</label>
     <input asp-for="Preparation_Time_min" class="form-control" />
@@ -24,7 +43,16 @@
     <button type="submit" class="btn btn-primary mt-3">Predict Delivery Time</button>
 </form>
 
-@if (Model.Predicted_Delivery_Time_min != null)
+@if (Model?.Predicted_Delivery_Time_min is not null)
 {
     <h3>Predicted Delivery Time: @Model.Predicted_Delivery_Time_min minutes</h3>
+}
+
+@if (ViewBag.DebugInput != null)
+{
+    <div class="alert alert-warning mt-3">
+        <strong>DEBUG INFO:</strong><br />
+        Sent to API: @ViewBag.DebugInput<br />
+        Got back: @ViewBag.DebugPrediction
+    </div>
 }
