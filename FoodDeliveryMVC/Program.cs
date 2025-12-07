@@ -1,12 +1,18 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using FoodDeliveryMVC.Data;
+using FoodDeliveryMVC.Services;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<FoodDeliveryContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("FoodDeliveryContext") ?? throw new InvalidOperationException("Connection string 'FoodDeliveryContext' not found.")));
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddHttpClient<IDeliveryTimeService, DeliveryTimeService>(client =>
+{
+    client.BaseAddress = new Uri("https://localhost:49842");
+});
 
 var app = builder.Build();
 

@@ -1,0 +1,30 @@
+﻿@model FoodDeliveryMVC.Models.DeliveryTimeViewModel
+
+<h2>Delivery Time</h2>
+
+<form method="post">
+    <label>Distance</label>
+    <input asp-for="Distance_km" class="form-control" />
+
+    <label>Weather</label>
+    <input asp-for="Weather" class="form-control" />
+
+    <label>Trafiic Level</label>
+    <input asp-for="Traffic_Level" class="form-control" />
+
+    <label>Time of Day</label>
+    <input asp-for="Time_of_Day" class="form-control" />
+
+    <label>Vehicle</label>
+    <input asp-for="Vehicle_Type" class="form-control" />
+
+    <label>Food Preparation Time</label>
+    <input asp-for="Preparation_Time_min" class="form-control" />
+
+    <button type="submit" class="btn btn-primary mt-3">Predict Delivery Time</button>
+</form>
+
+@if (Model.Predicted_Delivery_Time_min != null)
+{
+    <h3>Predicted Delivery Time: @Model.Predicted_Delivery_Time_min minutes</h3>
+}
