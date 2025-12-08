@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="../DeliveryTimePredictionWebAPI/DeliveryTimePredictionWebAPI.csproj" />
+  <Project Path="../FoodDeliveryGrpcService/FoodDeliveryGrpcService.csproj" Id="b2982fbf-0cdb-43af-ab6e-c5e7c1691ac8" />
   <Project Path="FoodDeliveryMVC.csproj" />
 </Solution>

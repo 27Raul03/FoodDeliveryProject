@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcRestaurantsService";
+
+package restaurants;
+
+service RestaurantService {
+    rpc GetAll (Empty) returns (RestaurantList);
+    rpc Get (RestaurantId) returns (Restaurant);
+    rpc Insert (Restaurant) returns (Empty);
+    rpc Update (Restaurant) returns (Restaurant);
+    rpc Delete (RestaurantId) returns (Empty);
+}
+
+message Empty {}
+
+message Restaurant {
+    int32 id = 1;
+    string name = 2;
+    string address = 3;
+    int32 rating = 4;
+}
+
+message RestaurantList {
+    repeated Restaurant item = 1;
+}
+
+message RestaurantId {
+    int32 id = 1;
+}
