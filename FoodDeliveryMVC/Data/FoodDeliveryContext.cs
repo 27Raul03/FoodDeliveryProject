@@ -24,6 +24,18 @@ namespace FoodDeliveryMVC.Data
             modelBuilder.Entity<Order>().ToTable("[Order]");
             modelBuilder.Entity<OrderItem>().ToTable("OrderItem");
 
+            modelBuilder.Entity<Order>()
+                .HasOne(o => o.Customer)
+                .WithMany()
+                .HasForeignKey(o => o.CustomerId)
+                .OnDelete(DeleteBehavior.Restrict);  
+
+            modelBuilder.Entity<Order>()
+                .HasOne(o => o.Restaurant)
+                .WithMany()
+                .HasForeignKey(o => o.RestaurantId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             base.OnModelCreating(modelBuilder);
         }
     }

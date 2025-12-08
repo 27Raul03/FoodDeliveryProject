@@ -19,7 +19,6 @@ namespace FoodDeliveryMVC.Services
             var response = await _httpClient.PostAsJsonAsync("/predict", input);
             response.EnsureSuccessStatusCode();
 
-            // THIS IS THE KEY CHANGE
             var result = await response.Content.ReadFromJsonAsync<PredictionResult>();
             return result.Score;
         }
