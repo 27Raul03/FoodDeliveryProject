@@ -49,8 +49,8 @@ namespace FoodDeliveryMVC.Controllers
         // GET: OrderItems/Create
         public IActionResult Create()
         {
-            ViewData["DishId"] = new SelectList(_context.Dish, "ID", "ID");
-            ViewData["OrderId"] = new SelectList(_context.Order, "ID", "ID");
+            ViewData["DishId"] = new SelectList(_context.Dish, "ID", "Name");
+            ViewData["OrderId"] = new SelectList(_context.Order, "ID", "OrderDate");
             return View();
         }
 
@@ -67,8 +67,8 @@ namespace FoodDeliveryMVC.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["DishId"] = new SelectList(_context.Dish, "ID", "ID", orderItem.DishId);
-            ViewData["OrderId"] = new SelectList(_context.Order, "ID", "ID", orderItem.OrderId);
+            ViewData["DishId"] = new SelectList(_context.Dish, "ID", "Name", orderItem.DishId);
+            ViewData["OrderId"] = new SelectList(_context.Order, "ID", "OrderDate", orderItem.OrderId);
             return View(orderItem);
         }
 
@@ -85,8 +85,8 @@ namespace FoodDeliveryMVC.Controllers
             {
                 return NotFound();
             }
-            ViewData["DishId"] = new SelectList(_context.Dish, "ID", "ID", orderItem.DishId);
-            ViewData["OrderId"] = new SelectList(_context.Order, "ID", "ID", orderItem.OrderId);
+            ViewData["DishId"] = new SelectList(_context.Dish, "ID", "Name", orderItem.DishId);
+            ViewData["OrderId"] = new SelectList(_context.Order, "ID", "OrderDate", orderItem.OrderId);
             return View(orderItem);
         }
 
@@ -122,8 +122,8 @@ namespace FoodDeliveryMVC.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["DishId"] = new SelectList(_context.Dish, "ID", "ID", orderItem.DishId);
-            ViewData["OrderId"] = new SelectList(_context.Order, "ID", "ID", orderItem.OrderId);
+            ViewData["DishId"] = new SelectList(_context.Dish, "ID", "Name", orderItem.DishId);
+            ViewData["OrderId"] = new SelectList(_context.Order, "ID", "OrderDate", orderItem.OrderId);
             return View(orderItem);
         }
 

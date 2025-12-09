@@ -48,7 +48,7 @@ namespace FoodDeliveryMVC.Controllers
         // GET: Dishes/Create
         public IActionResult Create()
         {
-            ViewData["RestaurantID"] = new SelectList(_context.Restaurant, "ID", "ID");
+            ViewData["RestaurantID"] = new SelectList(_context.Restaurant, "ID", "Name");
             return View();
         }
 
@@ -65,7 +65,7 @@ namespace FoodDeliveryMVC.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["RestaurantID"] = new SelectList(_context.Restaurant, "ID", "ID", dish.RestaurantID);
+            ViewData["RestaurantID"] = new SelectList(_context.Restaurant, "ID", "Name", dish.RestaurantID);
             return View(dish);
         }
 
@@ -82,7 +82,7 @@ namespace FoodDeliveryMVC.Controllers
             {
                 return NotFound();
             }
-            ViewData["RestaurantID"] = new SelectList(_context.Restaurant, "ID", "ID", dish.RestaurantID);
+            ViewData["RestaurantID"] = new SelectList(_context.Restaurant, "ID", "Name", dish.RestaurantID);
             return View(dish);
         }
 
